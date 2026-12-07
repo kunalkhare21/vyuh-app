@@ -1,0 +1,136 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home - Vyuh</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="phone">
+  <div class="content">
+    <div class="greet">
+      <div class="who">
+        <div class="pic"></div>
+        <div><small id="homeGreeting">Good morning</small><strong id="homeName">Your name</strong></div>
+      </div>
+      <div class="vy-icon-actions">
+        <button type="button" class="circle-btn" id="homeSearchBtn" aria-label="Search">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        </button>
+        <div class="circle-btn" aria-label="Notifications">
+          <svg viewBox="0 0 24 24"><path d="M6 9a6 6 0 0112 0c0 6 2 7 2 7H4s2-1 2-7M10 20a2 2 0 004 0"/></svg>
+          <span class="dot" style="display:none;"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="vy-ws-bar">
+      <button type="button" class="vy-ws-pill" id="homeWorkspaceBtn">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg>
+        <span id="homeWorkspaceName">Workspace</span>
+      </button>
+      <button type="button" class="vy-btn-sm soft" id="homeTeamBtn">Team &amp; Roles</button>
+    </div>
+
+    <h1 class="hero">Boost your productivity today!</h1>
+
+    <div class="stats">
+      <div class="stat s-lav">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 9h8M8 13h5"/></svg></div>
+        <span class="t">Daily Task</span>
+        <span class="n">0<small>Tasks</small></span>
+      </div>
+      <div class="stat s-pink">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 16v-4M12 16V8M16 16v-6"/></svg></div>
+        <span class="t">In Progress</span>
+        <span class="n">0<small>Tasks</small></span>
+      </div>
+      <div class="stat s-mint">
+        <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg></div>
+        <span class="t">Completed</span>
+        <span class="n">0<small>Tasks</small></span>
+      </div>
+      <div class="stat s-peach">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg></div>
+        <span class="t">Upcoming</span>
+        <span class="n">0<small>Tasks</small></span>
+      </div>
+    </div>
+
+    <div class="vy-hub-chips">
+      <button type="button" class="vy-hub-chip" data-home-project-tab="kanban">Kanban Board</button>
+      <button type="button" class="vy-hub-chip" data-home-project-tab="sprints">Sprints &amp; Backlog</button>
+      <button type="button" class="vy-hub-chip" data-home-project-tab="planning">Roadmap &amp; Releases</button>
+      <button type="button" class="vy-hub-chip" data-home-project-tab="workflow">Workflows</button>
+      <button type="button" class="vy-hub-chip" id="homeWorkloadBtn">Team Workload</button>
+    </div>
+
+    <div class="sec-head"><h3>Currently Project</h3><a href="all-items.html?view=projects">See all</a></div>
+    <div class="proj-row"></div>
+
+    <div class="sec-head"><h3>All Tasks</h3><a href="all-items.html?view=tasks">See all</a></div>
+    <div class="chips" id="homeTaskChips">
+      <span class="chip on">To Do</span><span class="chip">In Progress</span><span class="chip">In Review</span><span class="chip">Complete</span>
+    </div>
+  </div>
+
+  <div class="project-modal" id="projectModal" style="display:none;">
+    <div class="project-modal-content">
+      <h2>Create Project</h2>
+      <form id="createProjectForm">
+        <label>Project Name</label>
+        <input type="text" name="name" required maxlength="120" placeholder="Enter project name">
+
+        <label>Project Key</label>
+        <input type="text" name="projectKey" required maxlength="20" placeholder="e.g. VYUH" style="text-transform:uppercase;">
+
+        <label>Description</label>
+        <textarea name="description" rows="3" placeholder="Describe your project"></textarea>
+
+        <label>Priority</label>
+        <select name="priority">
+          <option value="Low">Low</option>
+          <option value="Medium" selected>Medium</option>
+          <option value="High">High</option>
+          <option value="Critical">Critical</option>
+        </select>
+
+        <label>Start Date</label>
+        <input type="date" name="startDate">
+
+        <label>Due Date</label>
+        <input type="date" name="dueDate">
+
+        <label>Invite team member emails (optional)</label>
+        <input type="text" name="members" placeholder="name@example.com, teammate@example.com">
+
+        <div class="project-modal-actions">
+          <button type="button" id="cancelProjectButton">Cancel</button>
+          <button type="submit">Create Project</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <nav class="nav">
+    <a href="home.html" class="active"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1 1 0 01-1 1h-4v-6h-6v6H5a1 1 0 01-1-1z"/></svg></a>
+    <a href="calendar.html"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg></a>
+    <a href="#" class="add" id="createProjectButton"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></a>
+    <a href="all-items.html?view=projects" aria-label="Projects"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg></a>
+    <a href="profile.html" aria-label="Profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg></a>
+  </nav>
+  <div class="home-indicator"></div>
+</div>
+<script src="js/api.js"></script>
+<script src="js/session.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/app.js"></script>
+<script src="js/projects.js"></script>
+<script src="js/tasks.js"></script>
+<script src="js/create.js"></script>
+<script src="js/integrated-upgrade.js"></script>
+<script src="js/home-ui.js"></script>
+</body>
+</html>

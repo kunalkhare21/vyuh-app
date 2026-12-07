@@ -1,0 +1,709 @@
+
+/* =========================================================
+   PRODUCTIVITY APP - INTEGRATED UPGRADE STYLES
+   Original purple theme preserved.
+   ========================================================= */
+
+.pu-modal-host {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    font-family: inherit;
+}
+
+.pu-modal-host.pu-visible {
+    display: flex;
+}
+
+.pu-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(22, 18, 48, 0.58);
+    backdrop-filter: blur(3px);
+}
+
+.pu-modal {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 520px);
+    max-height: 88vh;
+    overflow-y: auto;
+    background: #ffffff;
+    border-radius: 22px;
+    padding: 25px 21px;
+    box-shadow: 0 20px 70px rgba(24, 18, 65, 0.24);
+    animation: puModalEnter 0.2s ease-out;
+}
+
+@keyframes puModalEnter {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+body.pu-modal-open {
+    overflow: hidden;
+}
+
+.pu-modal-close {
+    position: absolute;
+    top: 12px;
+    right: 15px;
+    width: 34px;
+    height: 34px;
+    border: 0;
+    border-radius: 50%;
+    background: #f2f0ff;
+    color: #5b4ff5;
+    font-size: 25px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.pu-modal-title {
+    margin: 0 35px 22px 0;
+    color: #24213a;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.pu-field-label {
+    display: block;
+    margin: 14px 0 7px;
+    color: #45415e;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.pu-input,
+.pu-textarea {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 44px;
+    padding: 11px 13px;
+    border: 1px solid #e5e2f1;
+    border-radius: 11px;
+    outline: none;
+    background: #ffffff;
+    color: #29263f;
+    font: inherit;
+    font-size: 14px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.pu-input:focus,
+.pu-textarea:focus {
+    border-color: #7569fa;
+    box-shadow: 0 0 0 3px rgba(91, 79, 245, 0.1);
+}
+
+.pu-textarea {
+    min-height: 85px;
+    resize: vertical;
+}
+
+.pu-two-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.pu-primary-button,
+.pu-secondary-button {
+    min-height: 42px;
+    padding: 10px 16px;
+    border: 0;
+    border-radius: 11px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.15s, opacity 0.15s;
+}
+
+.pu-primary-button {
+    width: 100%;
+    margin-top: 17px;
+    background: #5b4ff5;
+    color: #ffffff;
+}
+
+.pu-secondary-button {
+    margin-top: 10px;
+    background: #f0eeff;
+    color: #5b4ff5;
+}
+
+.pu-primary-button:active,
+.pu-secondary-button:active {
+    transform: scale(0.98);
+}
+
+.pu-section-divider {
+    height: 1px;
+    margin: 22px 0;
+    background: #eeecf5;
+}
+
+.pu-section-title {
+    margin: 0 0 12px;
+    color: #302c49;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.pu-muted {
+    margin: 8px 0;
+    color: #9995aa;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* Subtasks */
+
+.pu-subtask-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid #f0eef6;
+    color: #45415e;
+    font-size: 13px;
+}
+
+.pu-subtask-row input {
+    accent-color: #5b4ff5;
+}
+
+.pu-subtask-row span {
+    flex: 1;
+    overflow-wrap: anywhere;
+}
+
+.pu-remove-subtask {
+    border: 0;
+    background: transparent;
+    color: #a09bb2;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.pu-inline-form {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.pu-inline-form .pu-input {
+    flex: 1;
+    min-width: 0;
+}
+
+.pu-inline-form .pu-secondary-button {
+    flex-shrink: 0;
+    margin: 0;
+}
+
+/* Comments */
+
+.pu-comment-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 12px;
+}
+
+.pu-comment {
+    padding: 12px;
+    border-radius: 12px;
+    background: #f8f7ff;
+}
+
+.pu-comment p {
+    margin: 0 0 7px;
+    color: #45415e;
+    font-size: 13px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.pu-comment small {
+    color: #9691a9;
+    font-size: 10px;
+}
+
+/* Attachments */
+
+.pu-attachment-list {
+    margin-top: 10px;
+}
+
+.pu-attachment-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 0;
+    border-bottom: 1px solid #f0eef6;
+    color: #45415e;
+    font-size: 12px;
+}
+
+.pu-attachment-row span {
+    overflow-wrap: anywhere;
+}
+
+/* Search */
+
+.pu-search-results {
+    max-height: 55vh;
+    overflow-y: auto;
+    margin-top: 16px;
+}
+
+.pu-search-results .pu-section-title {
+    margin-top: 17px;
+}
+
+.pu-search-result {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 7px 0;
+    padding: 12px;
+    border: 1px solid #eeecf5;
+    border-radius: 12px;
+    background: #ffffff;
+    color: #38344f;
+    text-align: left;
+}
+
+.pu-search-result strong {
+    font-size: 13px;
+}
+
+.pu-search-result small {
+    color: #9691a9;
+    font-size: 11px;
+}
+
+.pu-search-task {
+    cursor: pointer;
+}
+
+.pu-search-task:hover {
+    border-color: #c9c3ff;
+    background: #faf9ff;
+}
+
+/* Notifications */
+
+.pu-notification-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 55vh;
+    overflow-y: auto;
+}
+
+.pu-notification {
+    padding: 13px;
+    border: 1px solid #ece9fa;
+    border-left: 3px solid #5b4ff5;
+    border-radius: 12px;
+    background: #faf9ff;
+}
+
+.pu-notification.pu-read {
+    border-left-color: #d7d3e6;
+    background: #ffffff;
+}
+
+.pu-notification strong {
+    color: #37334f;
+    font-size: 13px;
+}
+
+.pu-notification p {
+    margin: 6px 0;
+    color: #69647e;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.pu-notification small {
+    color: #a09bb2;
+    font-size: 10px;
+}
+
+/* Dashboard and mobile safety */
+
+.pu-modal *,
+.pu-modal *::before,
+.pu-modal *::after {
+    box-sizing: border-box;
+}
+
+@media (max-width: 480px) {
+    .pu-modal-host {
+        padding: 10px;
+        align-items: flex-end;
+    }
+
+    .pu-modal {
+        width: 100%;
+        max-height: 90vh;
+        padding: 23px 17px;
+        border-radius: 22px 22px 15px 15px;
+    }
+
+    .pu-two-columns {
+        gap: 8px;
+    }
+}
+
+/* =========================================================
+   VYUH JIRA & WORKSPACE UI EXTENSIONS (SAME DESIGN SYSTEM)
+   ========================================================= */
+
+.vy-ws-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 12px 0 6px;
+}
+
+.vy-ws-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    border-radius: 20px;
+    border: 1px solid #dcd9ee;
+    background: rgba(255, 255, 255, 0.85);
+    color: #14122b;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    max-width: 230px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.vy-ws-pill svg {
+    width: 14px;
+    height: 14px;
+    stroke: #5b4ff5;
+    fill: none;
+    stroke-width: 2;
+    flex: none;
+}
+
+.vy-icon-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.vy-hub-chips {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin: 14px 0 4px;
+    padding-bottom: 2px;
+}
+.vy-hub-chips::-webkit-scrollbar {
+    display: none;
+}
+
+.vy-hub-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 8px 13px;
+    border-radius: 20px;
+    border: 1px solid #ececf6;
+    background: #fff;
+    color: #3a2fd0;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(80, 70, 150, 0.05);
+}
+.vy-hub-chip:hover {
+    background: #f3f1ff;
+}
+
+.vy-key {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: #eeedfb;
+    color: #5b4ff5;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+}
+
+.vy-type-badge {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: #f1f0fa;
+    color: #55536e;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+.vy-type-badge.t-bug { background: #fde2e4; color: #e0525c; }
+.vy-type-badge.t-story { background: #dff3ee; color: #0f7a63; }
+.vy-type-badge.t-epic { background: #f6e1f6; color: #b014b0; }
+.vy-type-badge.t-sub_task { background: #fbeedd; color: #b8740a; }
+
+.vy-task-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    flex: 1;
+}
+.vy-task-copy strong {
+    font-size: 14px;
+    font-weight: 600;
+    color: #14122b;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.vy-task-meta-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: #7b7894;
+    font-weight: 500;
+}
+
+/* Detail tabs & Jira boards */
+.vy-tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin: 18px 0 14px;
+    padding-bottom: 2px;
+}
+.vy-tabs::-webkit-scrollbar { display: none; }
+
+.vy-tab {
+    border: 0;
+    padding: 8px 14px;
+    border-radius: 20px;
+    background: #f1f0fa;
+    color: #7b7894;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+}
+.vy-tab.active {
+    background: #5b4ff5;
+    color: #fff;
+}
+
+.vy-card {
+    background: #fff;
+    border: 1px solid #ececf6;
+    border-radius: 16px;
+    padding: 13px;
+    margin-bottom: 10px;
+    box-shadow: 0 4px 12px rgba(80, 70, 150, 0.04);
+}
+.vy-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+.vy-card-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #14122b;
+}
+.vy-card-sub {
+    font-size: 12px;
+    color: #7b7894;
+    line-height: 1.45;
+}
+
+.vy-btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+}
+.vy-btn-sm {
+    border: 1px solid #ececf6;
+    background: #fff;
+    color: #5b4ff5;
+    border-radius: 9px;
+    padding: 6px 10px;
+    font: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.vy-btn-sm.primary {
+    background: #5b4ff5;
+    border-color: #5b4ff5;
+    color: #fff;
+}
+.vy-btn-sm.danger {
+    background: #fde2e4;
+    border-color: #fde2e4;
+    color: #e0525c;
+}
+.vy-btn-sm.soft {
+    background: #f2f0ff;
+    border-color: #f2f0ff;
+    color: #5b4ff5;
+}
+
+.vy-kanban-row {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    margin-right: -20px;
+    padding-right: 20px;
+}
+.vy-kanban-col {
+    min-width: 245px;
+    max-width: 245px;
+    background: #f7f6fd;
+    border: 1px solid #ececf6;
+    border-radius: 18px;
+    padding: 12px;
+    flex: none;
+}
+.vy-kanban-col-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #14122b;
+}
+.vy-wip-badge {
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 10px;
+    font-weight: 700;
+    background: #eeedfb;
+    color: #5b4ff5;
+}
+.vy-wip-badge.over {
+    background: #fde2e4;
+    color: #e0525c;
+}
+.vy-kanban-card {
+    background: #fff;
+    border: 1px solid #ececf6;
+    border-radius: 13px;
+    padding: 10px;
+    margin-bottom: 8px;
+    cursor: pointer;
+}
+.vy-kanban-card h5 {
+    font-size: 13px;
+    font-weight: 600;
+    color: #14122b;
+    margin: 5px 0;
+}
+
+.vy-check-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin: 8px 0;
+}
+.vy-check-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: #45415e;
+}
+.vy-check-item input[type="checkbox"] {
+    accent-color: #5b4ff5;
+}
+
+.vy-stat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin: 10px 0;
+}
+.vy-stat-box {
+    background: #f8f7ff;
+    border: 1px solid #ececf6;
+    border-radius: 12px;
+    padding: 10px;
+}
+.vy-stat-box small {
+    display: block;
+    font-size: 10px;
+    color: #7b7894;
+    font-weight: 600;
+}
+.vy-stat-box strong {
+    font-size: 16px;
+    font-weight: 700;
+    color: #14122b;
+}
+
+.vy-section-subtabs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    margin-bottom: 12px;
+    padding-bottom: 2px;
+}
+.vy-section-subtabs button {
+    border: 0;
+    padding: 6px 11px;
+    border-radius: 14px;
+    background: #f1f0fa;
+    color: #7b7894;
+    font: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+}
+.vy-section-subtabs button.active {
+    background: #e3e0ff;
+    color: #5b4ff5;
+}

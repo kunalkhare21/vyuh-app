@@ -1,0 +1,197 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Detail</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="phone">
+  <div class="status">
+    <span>9:41</span>
+    <span class="icons">
+      <svg viewBox="0 0 18 12" fill="#0d0d14"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+      <svg viewBox="0 0 16 12" fill="none" stroke="#0d0d14" stroke-width="2" stroke-linecap="round"><path d="M1 4a10 10 0 0114 0M3.5 6.8a6.5 6.5 0 019 0M6 9.4a3 3 0 014 0"/></svg>
+      <svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="#0d0d14" opacity=".4"/><rect x="2" y="2" width="19" height="8" rx="2" fill="#0d0d14"/><rect x="23.5" y="4" width="2" height="4" rx="1" fill="#0d0d14" opacity=".5"/></svg>
+    </span>
+  </div>
+
+  <div class="content">
+    <div class="topbar">
+      <a href="home.html" class="circle-btn"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
+      <h2>Detail</h2>
+            <div class="project-options-menu" id="projectOptionsMenu" style="display:none;">
+        <button type="button" id="editProjectButton">Edit Project</button>
+        <button type="button" id="deleteProjectButton">Delete Project</button>
+      </div>
+      <button type="button" class="circle-btn" id="projectOptionsButton" aria-label="Project options"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button>
+    </div>
+
+    <div style="margin-top:14px"><span class="tag high">High priority</span></div>
+    <h1 class="d-title">Smart Personal Finance Tracker App</h1>
+
+    <div class="dates">
+      <div class="d"><div class="cal"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg></div><div><small>Start date</small><b>Aug 28, 2025</b></div></div>
+      <div class="d"><div class="cal"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg></div><div><small>Due date</small><b>Sep 13, 2025</b></div></div>
+    </div>
+
+    <h3 class="d-h">Description</h3>
+    <p class="desc">Develop and implement core application features, including advanced secure authentication systems, automated expense tracking capabilities, and personalized financial insights to enhance user experience and engagement.</p>
+
+    <h3 class="d-h" style="margin-top:20px">Team Member</h3>
+    <div class="team">
+      <div style="display:flex;align-items:center">
+        <div class="avatars lg"><span class="a1">K</span><span class="a3">S</span><span class="a4">R</span></div>
+        <button type="button" class="add" id="addProjectMemberButton" aria-label="Add team member by email"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+      </div>
+      <div class="ring"><span>0%</span></div>
+    </div>
+
+    <h3 class="d-h" style="margin-top:20px">Attachments</h3>
+    <label class="project-attachment-add">
+      <span>+ Add attachment</span>
+      <input type="file" id="projectAttachmentInput" multiple>
+    </label>
+    <small class="attachment-size-note">Images, PDFs, and files up to 700 KB each.</small>
+    <div class="attach">
+      <p class="desc">No attachments available.</p>
+    </div>
+    <h3 class="d-h" style="margin-top:20px">Project subtasks</h3>
+    <div class="acc">
+      <div class="h" role="button" tabindex="0" aria-expanded="true" aria-controls="projectSubtaskList"><span>Subtasks</span><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></div>
+      <ul id="projectSubtaskList">
+        <li><i></i>Conduct user interviews to understand financial habits</li>
+        <li><i></i>Define key user personas and journey maps</li>
+        <li><i></i>Analyze competitor finance apps for feature gaps</li>
+      </ul>
+    </div>
+    <!-- Project Feature Tabs -->
+    <div class="vy-tabs" id="vyProjectTabs">
+      <button type="button" class="vy-tab active" data-vy-tab="issues">Issues</button>
+      <button type="button" class="vy-tab" data-vy-tab="kanban">Kanban</button>
+      <button type="button" class="vy-tab" data-vy-tab="sprints">Sprints</button>
+      <button type="button" class="vy-tab" data-vy-tab="planning">Planning</button>
+      <button type="button" class="vy-tab" data-vy-tab="workflow">Workflow</button>
+    </div>
+
+    <!-- Project Task Management -->
+    <section class="project-task-workspace" id="projectTaskWorkspace">
+      <div class="project-task-heading">
+        <div>
+          <h3 class="d-h">Project issues</h3>
+          <p class="project-task-subtitle">Manage all issues in this project</p>
+        </div>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <button type="button" class="vy-btn-sm soft" id="exportProjectIssuesCsv">CSV</button>
+          <button type="button" class="project-task-add" id="addProjectTaskButton">
+            + Add Issue
+          </button>
+        </div>
+      </div>
+
+      <div class="project-task-filters">
+        <button type="button" class="project-task-filter active" data-task-filter="All">All</button>
+        <button type="button" class="project-task-filter" data-task-filter="To Do">To Do</button>
+        <button type="button" class="project-task-filter" data-task-filter="In Progress">In Progress</button>
+        <button type="button" class="project-task-filter" data-task-filter="Completed">Completed</button>
+      </div>
+
+      <div class="project-task-summary" id="projectTaskSummary">
+        Loading project tasks...
+      </div>
+
+      <div class="project-task-list" id="projectTaskList"></div>
+
+      <div class="project-task-empty" id="projectTaskEmpty" style="display:none;">
+        <p>No issues found in this project.</p>
+        <span>Create an issue to get started.</span>
+      </div>
+    </section>
+
+    <section id="vyJiraTabPanel" style="display:none;padding-bottom:20px;"></section>
+  </div>
+
+  <div class="project-modal" id="addMemberModal" style="display:none;">
+    <div class="project-modal-content">
+      <h2>Add team member</h2>
+      <form id="addMemberForm">
+        <label for="memberEmail">Member email</label>
+        <input id="memberEmail" name="email" type="email" required maxlength="254" placeholder="name@example.com">
+        <p class="member-form-message" id="memberFormMessage" role="alert"></p>
+        <div class="project-modal-actions">
+          <button type="button" id="cancelAddMemberButton">Cancel</button>
+          <button type="submit">Add member</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <div class="project-modal attachment-preview-modal" id="attachmentPreviewModal" style="display:none;">
+    <div class="project-modal-content">
+      <div class="attachment-preview-heading">
+        <h2 id="attachmentPreviewTitle">Attachment preview</h2>
+        <button type="button" id="closeAttachmentPreview" aria-label="Close preview">Close</button>
+      </div>
+      <div id="attachmentPreviewContent"></div>
+    </div>
+  </div>
+
+  <!-- Edit Project Modal -->
+  <div class="project-modal" id="editProjectModal" style="display:none;">
+    <div class="project-modal-content">
+      <h2>Edit Project</h2>
+
+      <form id="editProjectForm">
+        <label>Project Name</label>
+        <input type="text" name="name" required maxlength="100">
+
+        <label>Description</label>
+        <textarea name="description" rows="3"></textarea>
+
+        <label>Priority</label>
+        <select name="priority">
+          <option value="Low">Low</option>
+          <option value="Medium">Medium</option>
+          <option value="High">High</option>
+        </select>
+
+        <label>Start Date</label>
+        <input type="date" name="startDate" required>
+
+        <label>Due Date</label>
+        <input type="date" name="dueDate" required>
+
+        <label>Team member emails</label>
+        <textarea name="members" rows="3" placeholder="Enter one or more email addresses, separated by commas"></textarea>
+        <small class="member-edit-hint">Only valid email addresses are saved as project members.</small>
+        <p class="member-form-message" id="editMemberFormMessage" role="alert"></p>
+
+        <div class="project-modal-actions">
+          <button type="button" id="cancelEditProjectButton">Cancel</button>
+          <button type="submit">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <!-- Bottom nav: PROJECTS (folder) is active because this is a project detail page -->
+  <nav class="nav">
+    <a href="home.html"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1 1 0 01-1 1h-4v-6h-6v6H5a1 1 0 01-1-1z"/></svg></a>
+    <a href="calendar.html"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg></a>
+    <a href="#" class="add" id="navAddAction" aria-label="Add task"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></a>
+    <a href="all-items.html?view=projects" aria-label="Projects"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg></a>
+    <a href="profile.html" aria-label="Profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg></a>
+  </nav>
+  <div class="home-indicator"></div>
+</div>
+<script src="js/api.js"></script>
+<script src="js/session.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/app.js"></script>
+<script src="js/detail.js"></script>
+<script src="js/project-actions.js"></script>
+<script src="js/project-workspace.js"></script>
+<script src="js/jira-modules.js"></script>
+<script src="js/integrated-upgrade.js"></script>
+</body>
+</html>

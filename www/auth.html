@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in - Vyuh</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="phone auth-phone">
+  <section class="auth-content">
+    <div class="auth-brand"><span class="auth-mark">✓</span><h1>Vyuh</h1></div>
+    <p class="auth-intro">Sign in or create an account to continue.</p>
+    <div class="auth-tabs" role="tablist">
+      <button type="button" class="auth-tab active" id="loginTab">Login</button>
+      <button type="button" class="auth-tab" id="signupTab">Sign up</button>
+    </div>
+    <form id="authForm" class="auth-form">
+      <label id="nameField" hidden>Full name<input name="name" autocomplete="name" maxlength="80" placeholder="Your full name"></label>
+      <label id="workspaceField" hidden>Workspace name<input name="workspaceName" maxlength="100" placeholder="e.g. Engineering Team"></label>
+      <label>Email<input name="email" type="email" required autocomplete="email" placeholder="name@example.com"></label>
+      <label>Password<input name="password" type="password" required minlength="8" autocomplete="current-password" placeholder="At least 8 characters"></label>
+      <p class="auth-error" id="authError" role="alert" hidden></p>
+      <button class="auth-submit" type="submit" id="authSubmit">Login</button>
+    </form>
+    <div style="margin-top:12px;text-align:center;">
+      <button type="button" id="toggleServerConfig" style="background:none;border:0;color:var(--primary);font:inherit;font-size:12px;font-weight:600;cursor:pointer;">Server URL settings</button>
+    </div>
+    <div id="serverConfigBox" hidden style="margin-top:10px;">
+      <label style="display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:4px;">Backend API URL</label>
+      <input id="apiBaseInput" type="url" placeholder="http://localhost:8080/api" style="width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:12px;">
+    </div>
+    <p class="auth-note">Connected to Vyuh backend API. All workspaces, projects, issues, sprints, and events sync with your server.</p>
+  </section>
+</main>
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>
