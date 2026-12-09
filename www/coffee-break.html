@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Coffee Break &amp; Fun - Vyuh</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=coffee-fix-2">
+</head>
+<body>
+<div class="phone">
+  <main class="content coffee-content">
+    <div class="topbar">
+      <a href="profile.html" class="circle-btn" aria-label="Back to profile"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
+      <strong>Coffee Break &amp; Fun ☕</strong>
+      <span class="profile-top-spacer"></span>
+    </div>
+    <header class="coffee-heading">
+      <h1>Take a quick work break</h1>
+      <span class="coffee-team-count" id="coffeeTeamCount">Workspace team: loading</span>
+    </header>
+    <p class="coffee-intro">Play a quick game, challenge a teammate, and collect today's points.</p>
+
+    <div class="coffee-tabs" role="tablist" aria-label="Game categories">
+      <button type="button" class="active" role="tab" aria-selected="true" data-coffee-tab="board">Board Games</button>
+      <button type="button" role="tab" aria-selected="false" data-coffee-tab="arcade">Quick Arcade</button>
+      <button type="button" role="tab" aria-selected="false" data-coffee-tab="daily">Daily Challenges</button>
+    </div>
+
+    <section class="coffee-panel" id="coffee-board-panel">
+      <article class="coffee-card">
+        <h2>Daily Chess Battle</h2>
+        <p class="coffee-muted">Chess · Play a quick match against the computer</p>
+        <div class="coffee-game-meta">
+          <span class="coffee-badge" id="chessTurn">Ready when you are</span>
+          <span id="chessClock">00:00</span>
+        </div>
+        <div class="chess-board" id="chessBoard" role="grid" aria-label="Chess board"></div>
+        <p class="coffee-game-status" id="chessStatus" aria-live="polite">Start a new game or challenge a teammate.</p>
+        <div class="coffee-actions">
+          <button type="button" class="coffee-primary" id="newChessGame">New Game</button>
+          <button type="button" class="coffee-primary" id="playChessBot">Play Bot</button>
+          <button type="button" class="coffee-secondary coffee-wide" id="challengeTeamButton">Challenge Team</button>
+        </div>
+      </article>
+    </section>
+
+    <section class="coffee-panel" id="coffee-arcade-panel" hidden>
+      <div class="coffee-game-grid">
+        <article class="coffee-mini-card">
+          <div class="coffee-mini-art" aria-hidden="true">🎯</div>
+          <h3>Quick Reflex</h3>
+          <p class="coffee-muted">Tap when the color turns green. Beat your best time.</p>
+          <button type="button" class="coffee-secondary" id="startReflex">Play</button>
+          <p class="coffee-game-status" id="reflexStatus" aria-live="polite">Ready for a reaction test?</p>
+        </article>
+        <article class="coffee-mini-card">
+          <div class="coffee-mini-art" aria-hidden="true">🔤</div>
+          <h3>Word Sprint</h3>
+          <p class="coffee-muted">Type today's phrase as quickly as you can.</p>
+          <p class="coffee-muted" id="sprintPhrase"></p>
+          <input class="coffee-word-input" id="sprintInput" autocomplete="off" placeholder="Type the phrase" aria-label="Type the daily phrase">
+          <button type="button" class="coffee-secondary" id="startSprint">Start sprint</button>
+          <p class="coffee-game-status" id="sprintStatus" aria-live="polite"></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="coffee-panel" id="coffee-daily-panel" hidden>
+      <article class="coffee-card">
+        <h2>Trivia Duel</h2>
+        <p class="coffee-muted">Today's quick brain teaser. Correct answers earn points.</p>
+        <div id="triviaQuestion"></div>
+        <p class="coffee-game-status" id="triviaStatus" aria-live="polite"></p>
+      </article>
+    </section>
+
+    <section class="coffee-challenges">
+      <h2>Challenge a teammate</h2>
+      <p class="coffee-muted">Challenge someone in any of your workspaces. Both players can play when ready.</p>
+      <select class="coffee-select" id="challengeTeammate" aria-label="Choose a teammate"></select>
+      <select class="coffee-select" id="challengeGame" aria-label="Choose a game">
+        <option value="CHESS">Chess Battle</option>
+        <option value="REFLEX">Quick Reflex</option>
+        <option value="WORD_SPRINT">Word Sprint</option>
+        <option value="TRIVIA">Trivia Duel</option>
+      </select>
+      <button type="button" class="coffee-primary coffee-wide" id="sendChallenge">Send Challenge</button>
+      <p class="coffee-game-status" id="challengeStatus" aria-live="polite"></p>
+      <div id="coffeeChallengesList"></div>
+    </section>
+
+    <section class="coffee-leaderboard">
+      <h2>Leaderboard Summary</h2>
+      <p class="coffee-muted">Top teammates playing today</p>
+      <div id="coffeeLeaderboard" aria-live="polite"><p class="coffee-muted">Loading today's scores...</p></div>
+    </section>
+  </main>
+  <nav class="nav" aria-label="Main navigation">
+    <a href="home.html" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1 1 0 01-1 1h-4v-6h-6v6H5a1 1 0 01-1-1z"/></svg></a>
+    <a href="calendar.html" aria-label="Calendar"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg></a>
+    <a href="home.html#new-project" class="add" aria-label="Create project"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></a>
+    <a href="all-items.html?view=projects" aria-label="Projects"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg></a>
+    <a href="profile.html" aria-label="Profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg></a>
+  </nav>
+  <div class="home-indicator"></div>
+</div>
+<script src="js/api.js?v=coffee-fix-2"></script>
+<script src="js/session.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/app.js"></script>
+<script src="js/coffee-break.js?v=coffee-fix-2"></script>
+</body>
+</html>

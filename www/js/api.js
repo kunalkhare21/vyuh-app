@@ -12,11 +12,14 @@
         legacyProfile: "productivity_profile"
     };
 
-    const DEFAULT_API_BASE = "http://localhost:8080/api";
+    const DEFAULT_API_BASE = "https://f21bzl9j-8080.inc1.devtunnels.ms/api";
 
     function normalizeBase(url) {
-        const raw = String(url || "").trim().replace(/\/+$/, "");
+        let raw = String(url || "").trim().replace(/\/+$/, "");
         if (!raw) return DEFAULT_API_BASE;
+        if (/^http:\/\/localhost:8080(?:\/|$)/i.test(raw)) {
+            raw = DEFAULT_API_BASE;
+        }
         return raw.endsWith("/api") ? raw : raw + "/api";
     }
 
@@ -146,7 +149,7 @@
                 body: body
             });
         } catch (networkError) {
-            throw new Error("Cannot reach Vyuh backend at " + getApiBase() + ". Make sure Spring Boot and MySQL are running.");
+            throw new Error("Cannot reach Vyuh backend at " + getApiBase() + ". Check the API URL and network; if using a Dev Tunnel, it must allow browser preflight requests.");
         }
 
         if (response.status === 401 && !opts.skipAuthRedirect) {
@@ -592,6 +595,34 @@
             markAllRead: function (wsId) { return request("/workspaces/" + wsId + "/notifications/read-all", { method: "POST" }); },
             getPreferences: function (wsId) { return request("/workspaces/" + wsId + "/notification-preferences"); },
             updatePreferences: function (wsId, payload) { return request("/workspaces/" + wsId + "/notification-preferences", { method: "PUT", body: payload }); }
+        },
+
+        coffeeGames: {
+            leaderboard: function (wsId) { return request("/workspaces/" + wsId + "/games/leaderboard"); },
+            submitScore: function (wsId, gameKey, score) {
+                return request("/workspaces/" + wsId + "/games/scores", {
+                    method: "POST",
+                    body: { gameKey: gameKey, score: score }
+                });
+            },
+            challenges: function (wsId) { return request("/workspaces/" + wsId + "/games/challenges"); },
+            createChallenge: function (wsId, opponentUserId, gameKey) {
+                return request("/workspaces/" + wsId + "/games/challenges", {
+                    method: "POST",
+                    body: { opponentUserId: opponentUserId, gameKey: gameKey }
+                });
+            },
+            submitChallengeScore: function (wsId, challengeId, score) {
+                return request("/workspaces/" + wsId + "/games/challenges/" + challengeId + "/score", {
+                    method: "POST",
+                    body: { score: score }
+                });
+            },
+            declineChallenge: function (wsId, challengeId) {
+                return request("/workspaces/" + wsId + "/games/challenges/" + challengeId + "/decline", {
+                    method: "POST"
+                });
+            }
         },
 
         workload: {

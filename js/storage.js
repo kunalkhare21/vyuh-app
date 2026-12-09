@@ -197,7 +197,10 @@
         let wsId = VyuhApi.getActiveWorkspaceId();
         const validWs = state.workspaces.some(function (ws) { return Number(ws.id) === Number(wsId); });
         if (!validWs) {
-            wsId = state.workspaces.length ? state.workspaces[0].id : null;
+            const sharedWorkspace = state.workspaces.find(function (ws) {
+                return ws.role === "MEMBER" || ws.role === "ADMIN";
+            });
+            wsId = sharedWorkspace ? sharedWorkspace.id : (state.workspaces.length ? state.workspaces[0].id : null);
             VyuhApi.setActiveWorkspaceId(wsId);
         }
         state.activeWorkspaceId = wsId;

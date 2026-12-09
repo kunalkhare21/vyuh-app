@@ -90,7 +90,11 @@
             });
 
             for (const email of memberEmails) {
-                await VyuhApi.invitations.invite(wsId, email, "MEMBER").catch(function () { return null; });
+                try {
+                    await VyuhApi.workspaces.addMember(wsId, email);
+                } catch (addError) {
+                    await VyuhApi.invitations.invite(wsId, email, "MEMBER").catch(function () { return null; });
+                }
             }
 
             await VyuhStore.refreshProjects();

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Profile settings - Vyuh</title>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
@@ -24,8 +24,8 @@
       <label>About<textarea name="about" rows="3" maxlength="300" placeholder="A short introduction"></textarea></label>
       <label>Default reminder<select name="reminder"><option value="0">No reminder</option><option value="1">1 day before</option><option value="2">2 days before</option><option value="7">1 week before</option></select></label>
       <label class="profile-check"><input name="dailySummary" type="checkbox"> Show daily summary</label>
-      <label>Backend API URL<input name="apiBase" type="url" placeholder="http://localhost:8080/api"></label>
       <button class="profile-save" type="submit">Save profile</button>
+      <a class="profile-logout coffee-break-link" href="coffee-break.html">Coffee Break &amp; Fun ☕ <span>New</span><small>Play chess &amp; quick mini-games</small></a>
       <button class="profile-logout" type="button" id="openWorkspaceHubBtn" style="background:#f2f0ff;color:#5b4ff5;">Manage Workspaces &amp; Team</button>
       <button class="profile-logout" type="button" id="logoutButton">Log out</button>
       <p class="profile-message" id="profileMessage" role="status" aria-live="polite"></p>

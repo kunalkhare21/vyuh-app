@@ -905,7 +905,7 @@
     /* ---------------- NOTIFICATIONS, INVITES & PREFERENCES ---------------- */
 
     function bindNotifications() {
-        const notificationButton = document.querySelector(".greet .circle-btn");
+        const notificationButton = document.getElementById("homeNotificationBtn");
         if (notificationButton) {
             notificationButton.style.cursor = "pointer";
             notificationButton.addEventListener("click", function (event) {
@@ -1005,7 +1005,10 @@
             }
             host.querySelectorAll("[data-accept-inv]").forEach(function (btn) {
                 btn.addEventListener("click", async function () {
-                    await VyuhApi.invitations.accept(btn.dataset.acceptInv);
+                    const accepted = await VyuhApi.invitations.accept(btn.dataset.acceptInv);
+                    if (accepted && accepted.workspaceId) {
+                        await VyuhStore.switchWorkspace(accepted.workspaceId);
+                    }
                     await VyuhStore.refreshAll();
                     openNotifications("invites");
                 });

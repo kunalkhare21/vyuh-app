@@ -6,20 +6,7 @@
     const workspaceField = document.getElementById("workspaceField");
     const error = document.getElementById("authError");
     const submit = document.getElementById("authSubmit");
-    const serverUrlInput = document.getElementById("apiBaseInput");
-    const toggleServerBtn = document.getElementById("toggleServerConfig");
-    const serverConfigBox = document.getElementById("serverConfigBox");
     let mode = "login";
-
-    if (serverUrlInput && window.VyuhApi) {
-        serverUrlInput.value = VyuhApi.getApiBase();
-    }
-
-    if (toggleServerBtn && serverConfigBox) {
-        toggleServerBtn.addEventListener("click", function () {
-            serverConfigBox.hidden = !serverConfigBox.hidden;
-        });
-    }
 
     function setMode(nextMode) {
         mode = nextMode;
@@ -51,9 +38,6 @@
         try {
             if (!window.VyuhApi) {
                 throw new Error("API client failed to load.");
-            }
-            if (serverUrlInput && serverUrlInput.value.trim()) {
-                VyuhApi.setApiBase(serverUrlInput.value.trim());
             }
 
             if (mode === "signup") {
@@ -91,8 +75,11 @@
             if (Array.isArray(workspaces) && workspaces.length) {
                 const savedWsId = VyuhApi.getActiveWorkspaceId();
                 const valid = workspaces.some(function (ws) { return Number(ws.id) === Number(savedWsId); });
-                if (!valid) {
-                    VyuhApi.setActiveWorkspaceId(workspaces[0].id);
+                const sharedWorkspace = workspaces.find(function (ws) {
+                    return ws.role === "MEMBER" || ws.role === "ADMIN";
+                });
+                if (!valid || (sharedWorkspace && Number(savedWsId) !== Number(sharedWorkspace.id))) {
+                    VyuhApi.setActiveWorkspaceId(sharedWorkspace ? sharedWorkspace.id : workspaces[0].id);
                 }
             }
 
